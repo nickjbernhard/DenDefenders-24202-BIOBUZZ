@@ -17,7 +17,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
  *   3. Check the "upright" column flips correctly when the HIVE tips,
  *      then turn on REQUIRE_UPRIGHT_CELL.
  *
- * Controls: drive with sticks, A = fire, right/left trigger = intake,
+ * Controls: drive/strafe with left stick, turn with right stick, A = fire, right/left trigger = intake,
  *           X/B = Blue/Red alliance.
  */
 @TeleOp(name = "24202 Vision + Shot Tuner", group = "Den Defenders 24202")
@@ -35,7 +35,8 @@ public class DenVisionTuner extends LinearOpMode {
             if (gamepad1.x) robot.vision.setAlliance(DenVision.Alliance.BLUE);
             if (gamepad1.b) robot.vision.setAlliance(DenVision.Alliance.RED);
 
-            robot.drive.arcade(-gamepad1.left_stick_y * 0.5, -gamepad1.right_stick_x * 0.4); // slow for tuning
+            robot.drive.drive(-gamepad1.left_stick_y * 0.5, gamepad1.left_stick_x * 0.5,
+                              -gamepad1.right_stick_x * 0.4); // slow for tuning
             if (gamepad1.a && !lastA) robot.catapult.fire();
             lastA = gamepad1.a;
             if (gamepad1.right_trigger > 0.2)     robot.intake.in();

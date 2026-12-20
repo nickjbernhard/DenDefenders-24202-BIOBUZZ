@@ -12,19 +12,31 @@ public final class DenConstants {
     // =====================================================================
     // HARDWARE NAMES — must match the Robot Configuration on the Control Hub
     // =====================================================================
-    public static final String LEFT_DRIVE  = "leftDrive";
-    public static final String RIGHT_DRIVE = "rightDrive";
-    public static final String CATAPULT    = "catapult";
-    public static final String INTAKE      = "intake";     // configured as a Continuous Rotation Servo
-    public static final String WEBCAM      = "Webcam 1";
+    public static final String FRONT_LEFT_DRIVE  = "frontLeft";
+    public static final String FRONT_RIGHT_DRIVE = "frontRight";
+    public static final String BACK_LEFT_DRIVE   = "backLeft";
+    public static final String BACK_RIGHT_DRIVE  = "backRight";
+    public static final String CATAPULT          = "catapult";
+    public static final String INTAKE            = "intake";   // a DC motor
+    public static final String WEBCAM            = "Webcam 1";
 
     // =====================================================================
-    // DRIVE
-    // If pushing the stick forward makes the robot spin, flip ONE of these.
-    // If it drives backward, flip BOTH.
+    // MECANUM DRIVE
+    // Test: prop the robot up, push the left stick forward. ALL FOUR wheels
+    // should spin forward. Flip the setting for any wheel that spins backward.
+    // (Usually the two LEFT motors are reversed, because they are mounted
+    //  facing the opposite way from the right motors.)
     // =====================================================================
-    public static boolean LEFT_DRIVE_REVERSED  = true;
-    public static boolean RIGHT_DRIVE_REVERSED = false;
+    public static boolean FRONT_LEFT_REVERSED  = true;
+    public static boolean BACK_LEFT_REVERSED   = true;
+    public static boolean FRONT_RIGHT_REVERSED = false;
+    public static boolean BACK_RIGHT_REVERSED  = false;
+
+    /**
+     * Mecanum wheels slip a little when strafing, so sideways is slower than
+     * forward. Raise it if strafing feels weak; lower it if strafing is too jumpy. Keep it 1.0–1.2.
+     */
+    public static double STRAFE_CORRECTION = 1.1;
 
     // =====================================================================
     // CATAPULT (one motor with an encoder)
@@ -51,11 +63,13 @@ public final class DenConstants {
     public static double  CATAPULT_MOVE_TIMEOUT_S  = 1.5; // safety: give up on a move after this long
 
     // =====================================================================
-    // INTAKE (continuous-rotation servo: -1.0 to 1.0)
-    // If it spins the wrong way, swap the signs.
+    // INTAKE (one DC motor)
+    // If "intake in" spits balls out, flip INTAKE_REVERSED.
+    // Powers are 0 to 1. Lower them if balls jam or get thrown.
     // =====================================================================
-    public static double INTAKE_IN_POWER  = 1.0;
-    public static double INTAKE_OUT_POWER = -1.0;
+    public static boolean INTAKE_REVERSED  = false;
+    public static double  INTAKE_IN_POWER  = 1.0;
+    public static double  INTAKE_OUT_POWER = 0.8;
 
     // =====================================================================
     // VISION — HIVE AprilTags

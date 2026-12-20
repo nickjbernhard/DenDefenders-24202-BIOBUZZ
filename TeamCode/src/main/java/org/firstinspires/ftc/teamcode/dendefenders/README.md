@@ -10,10 +10,12 @@ Separate from Canine Crew's code. Everything lives in the `dendefenders` package
 ## Robot Configuration (Driver Station → Configure Robot)
 | Device | Type | Name |
 |---|---|---|
-| Left drive motor | your motor type | `leftDrive` |
-| Right drive motor | your motor type | `rightDrive` |
+| Front-left drive motor | your motor type | `frontLeft` |
+| Front-right drive motor | your motor type | `frontRight` |
+| Back-left drive motor | your motor type | `backLeft` |
+| Back-right drive motor | your motor type | `backRight` |
 | Catapult motor (encoder plugged in!) | your motor type | `catapult` |
-| Intake servo | Continuous Rotation Servo | `intake` |
+| Intake motor | your motor type | `intake` |
 | Webcam | Webcam | `Webcam 1` |
 
 ## OpModes
@@ -32,16 +34,20 @@ Pick alliance during INIT: **X = Blue, B = Red**.
 5. In Auto, the intake feeds the next ball and it repeats.
 
 ## Tuning checklist (all numbers in `DenConstants.java`)
-1. **Drive directions** — stick forward = robot forward? If not, flip `*_DRIVE_REVERSED`.
-2. **Catapult** — choose `SWING` or `CYCLE`, then set `CATAPULT_FIRE_TICKS` (or
+1. **Drive directions** — prop the robot up and push the left stick forward. Every wheel
+   should spin forward; flip `*_REVERSED` for any that don't. Then check strafing:
+   left stick right should slide the robot right. If it goes diagonally, check that the
+   rollers make an "X" when seen from above.
+2. **Intake** — if "intake in" pushes balls out, flip `INTAKE_REVERSED`.
+3. **Catapult** — choose `SWING` or `CYCLE`, then set `CATAPULT_FIRE_TICKS` (or
    `CATAPULT_TICKS_PER_SHOT`). Watch the encoder number in the Tuner while moving the arm by hand.
-3. **Camera** — set `CAMERA_FACES_BACKWARD` if the webcam looks out the back.
-4. **Tag IDs** — open the Tuner, point at each HIVE CELL, confirm red/blue ID ranges.
-5. **Shot distance** — in the Tuner, find the spot where shots score, copy the `range`
+4. **Camera** — set `CAMERA_FACES_BACKWARD` if the webcam looks out the back.
+5. **Tag IDs** — open the Tuner, point at each HIVE CELL, confirm red/blue ID ranges.
+6. **Shot distance** — in the Tuner, find the spot where shots score, copy the `range`
    into `TARGET_RANGE_IN`.
-6. **Aim speed** — robot wobbles back and forth → lower `TURN_KP`/`DRIVE_KP`.
+7. **Aim speed** — robot wobbles back and forth → lower `TURN_KP`/`DRIVE_KP`.
    Robot stops short and never fires → raise `MIN_TURN_POWER`/`MIN_DRIVE_POWER`.
-7. **Upright CELL** — once the Tuner's "upright" column is right, set `REQUIRE_UPRIGHT_CELL = true`.
+8. **Upright CELL** — once the Tuner's "upright" column is right, set `REQUIRE_UPRIGHT_CELL = true`.
 
 ## Notes for mentors
 - This code was written without a compiler or robot handy; expect a first build to

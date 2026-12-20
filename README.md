@@ -4,9 +4,9 @@ Robot code for the Den Defenders, Career Academy Middle School, South Bend, IN.
 (Canine Crew #24549's code is kept separately.)
 
 ## Robot
-- Tank drive: one motor per side
+- Mecanum drive: four motors (drive, strafe and turn)
 - Catapult: one motor with encoder
-- Intake: one continuous-rotation servo
+- Intake: one motor
 - Webcam: AprilTag auto-aim at the HIVE
 
 ## Where the code goes

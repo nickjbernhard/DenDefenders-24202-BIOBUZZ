@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
  *
  * gamepad1
  *   Left stick Y ........ drive forward / back
+ *   Left stick X ........ strafe (slide sideways)
  *   Right stick X ....... turn
  *   Right bumper (HOLD) . AUTO AIM + SHOOT one ball (let go to cancel)
  *   A ................... manual fire
@@ -46,7 +47,9 @@ public class DenTeleOp extends LinearOpMode {
 
             if (!robot.autoAim.isRunning()) {
                 // ---- Driver in control ----
-                robot.drive.arcade(-gamepad1.left_stick_y, -gamepad1.right_stick_x);
+                // Stick Y is negative when pushed forward, so flip it.
+                // Turn is flipped too: pushing right should turn right (clockwise).
+                robot.drive.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, -gamepad1.right_stick_x);
 
                 if (gamepad1.a && !lastA) robot.catapult.fire();
 
